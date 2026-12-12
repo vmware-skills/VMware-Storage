@@ -9,6 +9,7 @@ missing-datastore path, and the datastore-browser query/path handling.
 
 from __future__ import annotations
 
+import json
 from types import SimpleNamespace
 
 import pytest
@@ -796,3 +797,48 @@ def test_scan_images_keeps_the_authored_cache_error_message(monkeypatch):
     assert out["items"] == []
     assert "The local image cache is unreadable" in out["cache_note"]
 
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "images",
+    [
+        [1],
+        [{"datastore": "ds1"}],
+        [{"datastore": "ds1", "name": 7}],
+        [{"datastore": 2, "name": "x.iso"}],
+    ],
+    ids=["not-an-object", "missing-name", "name-not-str", "datastore-not-str"],
+)
+def test_list_images_refuses_a_corrupt_cache_row_with_the_way_out(tmp_path, monkeypatch, images):
+    cache = tmp_path / "image_registry.json"
+    cache.write_text(json.dumps({"images": images, "last_scan": None}), encoding="utf-8")
+    monkeypatch.setattr(dsb, "IMAGE_REGISTRY_FILE", cache)
+
+    with pytest.raises(dsb.DatastoreBrowseError) as exc:
+        dsb.list_images()
+
+    message = str(exc.value)
+    assert "unreadable" in message
+    assert "Delete it and run scan_datastore_images again" in message
+
+
+@pytest.mark.unit
+def test_scan_images_turns_a_corrupt_cache_row_into_a_cache_note(tmp_path, monkeypatch):
+    cache = tmp_path / "image_registry.json"
+    cache.write_text(
+        json.dumps({"images": [{"datastore": "ds1"}], "last_scan": None}),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(dsb, "IMAGE_REGISTRY_FILE", cache)
+
+    def fake_browse(si, ds_name, path="", pattern="*"):
+        return paginated([], total=0)
+
+    monkeypatch.setattr(dsb, "browse_datastore", fake_browse)
+
+    out = dsb.scan_images(object(), "ds1")
+
+    assert out["items"] == []
+    assert "could not be updated" in out["cache_note"]
+    assert "is unreadable" in out["cache_note"]
+    assert "not show these images" in out["cache_note"]

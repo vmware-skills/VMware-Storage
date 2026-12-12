@@ -322,6 +322,20 @@ def _load_registry() -> dict:
             f"The local image cache {IMAGE_REGISTRY_FILE} is unreadable. Delete it "
             "and run scan_datastore_images again to rebuild it."
         )
+    # Validate the rows too. ``list_images`` reads ``name``/``datastore``
+    # straight off each entry, so a malformed row used to escape this check and
+    # then fail with a bare KeyError/TypeError -- the very outcome this
+    # function exists to replace with the remedy above (2026-12-12).
+    if not all(
+        isinstance(entry, dict)
+        and isinstance(entry.get("name"), str)
+        and isinstance(entry.get("datastore"), str)
+        for entry in registry["images"]
+    ):
+        raise DatastoreBrowseError(
+            f"The local image cache {IMAGE_REGISTRY_FILE} is unreadable. Delete it "
+            "and run scan_datastore_images again to rebuild it."
+        )
     return registry
 
 
