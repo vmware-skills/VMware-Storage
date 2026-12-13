@@ -2,6 +2,18 @@
 
 # VMware-Storage
 
+<!-- weekly-highlights:2026-12-07:start -->
+## This week — 7–13 December 2026
+
+Based on main and published releases at the time of this update.
+
+- Released 2.6.3: malformed local image-cache rows now produce an explicit rebuild remedy instead of a bare KeyError/TypeError.
+- Expanded mocked behavior coverage for inventory, iSCSI, vSAN and datastore browsing, including empty/unreadable data, pagination, task failures and cleanup.
+- Installed-package and desktop-extension startup checks passed; mocks do not establish new storage-backend compatibility.
+
+See [release notes](RELEASE_NOTES.md) for details.
+<!-- weekly-highlights:2026-12-07:end -->
+
 <a id="readme-overview"></a>
 
 Understand datastore capacity and storage paths before making changes.

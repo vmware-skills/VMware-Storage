@@ -1453,6 +1453,22 @@ This release tracks vmware-pilot v1.5.17 (new `investigate_alert` template + `re
 
 # Release Notes
 
+<!-- weekly-highlights:2026-12-07:start -->
+## This week — 7–13 December 2026
+
+Based on main and published releases at the time of this update.
+
+- Released 2.6.3: malformed local image-cache rows now produce an explicit rebuild remedy instead of a bare KeyError/TypeError.
+- Expanded mocked behavior coverage for inventory, iSCSI, vSAN and datastore browsing, including empty/unreadable data, pagination, task failures and cleanup.
+- Installed-package and desktop-extension startup checks passed; mocks do not establish new storage-backend compatibility.
+
+### 中文
+
+- 发布 2.6.3：本地镜像缓存行损坏时明确提示重建，不再抛出缺少指导的 KeyError/TypeError。
+- 补充库存、iSCSI、vSAN 和数据存储浏览的模拟行为测试，覆盖空值、不可读数据、分页、任务失败与清理。
+- 安装包及桌面扩展启动验证通过；模拟测试不代表新增真实存储后端兼容性验收。
+<!-- weekly-highlights:2026-12-07:end -->
+
 ## v1.4.5 — 2026-04-03
 
 - **Security**: bump pygments 2.19.2 → 2.20.0 (fix ReDoS CVE in GUID matching regex)
