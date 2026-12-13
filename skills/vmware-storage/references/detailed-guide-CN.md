@@ -37,7 +37,7 @@ MCP 默认使用本地 stdio。启用可选 HTTPS 后会打开配置的监听端
 需要 Python `>=3.10` 和 `uv`。
 
 ```bash
-uv tool install vmware-storage==2.6.2
+uv tool install vmware-storage==2.6.3
 vmware-storage --help
 ```
 
@@ -50,10 +50,10 @@ vmware-storage --help
 
 ```bash
 # 通过 PyPI
-uv tool install vmware-storage==2.6.2
+uv tool install vmware-storage==2.6.3
 
 # 或 pip
-pip install vmware-storage==2.6.2
+pip install vmware-storage==2.6.3
 ```
 
 
@@ -137,7 +137,7 @@ targets:
   "mcpServers": {
     "vmware-storage": {
       "command": "uvx",
-      "args": ["--from", "vmware-storage==2.6.2", "vmware-storage-mcp"],
+      "args": ["--from", "vmware-storage==2.6.3", "vmware-storage-mcp"],
       "env": {
         "VMWARE_STORAGE_CONFIG": "~/.vmware-storage/config.yaml"
       }
@@ -153,7 +153,7 @@ targets:
 
 ### MCP Server
 
-**v1.5.15+ 推荐方式**：完成 `uv tool install vmware-storage==2.6.2` 后，**一条命令启动 MCP**：
+**v1.5.15+ 推荐方式**：完成 `uv tool install vmware-storage==2.6.3` 后，**一条命令启动 MCP**：
 
 ```bash
 # 推荐 — 单命令，无网络依赖
@@ -189,7 +189,7 @@ docker compose up -d
 
 ```bash
 # 不想安装，临时运行（每次需要联网 resolve 依赖）
-uvx --from vmware-storage==2.6.2 vmware-storage mcp
+uvx --from vmware-storage==2.6.3 vmware-storage mcp
 
 # 旧 entry point（仍可用，向后兼容）
 vmware-storage-mcp

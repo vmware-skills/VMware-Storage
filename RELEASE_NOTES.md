@@ -1,3 +1,11 @@
+## v2.6.3 (2026-12-13)
+
+Reject malformed local image-cache rows with recovery guidance; add storage operation behavior coverage and desktop extension packaging.
+
+Requires vmware-policy>=1.26.0 so installation uses the validated shared contracts.
+
+Validation details and remaining device/SDK limits are retained in the following entries. Local synthetic checks do not establish new live backend compatibility.
+
 ## v2.6.1 — Security documentation and Gemini extension packaging
 
 Released 2026-11-09.
