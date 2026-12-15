@@ -26,4 +26,8 @@ make test-collect # 只收集同一组回归，不执行
 CI 只验证本地回归。
 英文正本：[TESTING.md](TESTING.md)。
 
+`tests/test_error_log_privacy.py` 经真实 MCP 工具包装器注入合成异常，检查日志保留
+操作名和异常类型、不含异常原文或 traceback 链，审计仍将失败记为 error。
+同时检查审计降级警告不泄露异常原文，也不改变原操作的结果。
+
 能力评分默认写临时运行目录；设置 `VMWARE_CAPABILITY_OUTPUT=/绝对路径/scores.json` 可保留结果，不再隐式改写已跟踪基线。
