@@ -31,4 +31,9 @@ Conversation/model evaluation is also separate from `pytest`; local mocks do not
 
 CI runs the local regression contract; it does not certify lab/UAT. See [中文说明](TESTING-CN.md).
 
+`tests/test_error_log_privacy.py` injects synthetic exceptions through the real
+MCP tool wrappers. It checks that logs keep the operation and exception type,
+omit raw exception text and traceback chains, and still audit failures as errors.
+It also checks audit-warning privacy without changing the operation's outcome.
+
 Capability output defaults to a temporary run directory. Set `VMWARE_CAPABILITY_OUTPUT=/absolute/path/scores.json` to retain it. Tracked baseline scores are never implicitly rewritten.

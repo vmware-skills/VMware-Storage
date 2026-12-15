@@ -39,8 +39,10 @@ def register_tools(mcp, runtime):
             si = runtime._get_connection(target)
             return runtime.list_datastores(si, limit=limit)
         except Exception as e:
-            runtime.logger.error("list_all_datastores failed: %s", e)
-            return {"error": runtime._safe_error(e, "storage"), "hint": runtime._hint_for(e)}
+            return {
+                "error": runtime._safe_error(e, "list_all_datastores"),
+                "hint": runtime._hint_for(e),
+            }
 
     @mcp.tool(
         annotations={
@@ -81,8 +83,10 @@ def register_tools(mcp, runtime):
             si = runtime._get_connection(target)
             return runtime.datastore_usage.datastore_vm_usage(si, datastore_name, top_n=top_n)
         except Exception as e:
-            runtime.logger.error("get_datastore_vm_usage failed: %s", e)
-            return {"error": runtime._safe_error(e, "storage"), "hint": runtime._hint_for(e)}
+            return {
+                "error": runtime._safe_error(e, "get_datastore_vm_usage"),
+                "hint": runtime._hint_for(e),
+            }
 
     @mcp.tool(
         annotations={
@@ -123,8 +127,10 @@ def register_tools(mcp, runtime):
                 si, datastore_name, path=path, pattern=pattern
             )
         except Exception as e:
-            runtime.logger.error("browse_datastore failed: %s", e)
-            return {"error": runtime._safe_error(e, "storage"), "hint": runtime._hint_for(e)}
+            return {
+                "error": runtime._safe_error(e, "browse_datastore"),
+                "hint": runtime._hint_for(e),
+            }
 
     @mcp.tool(
         annotations={
@@ -162,8 +168,10 @@ def register_tools(mcp, runtime):
             si = mgr.connect(name)
             return runtime.datastore_browser.scan_images(si, datastore_name, path=path, target=name)
         except Exception as e:
-            runtime.logger.error("scan_datastore_images failed: %s", e)
-            return {"error": runtime._safe_error(e, "storage"), "hint": runtime._hint_for(e)}
+            return {
+                "error": runtime._safe_error(e, "scan_datastore_images"),
+                "hint": runtime._hint_for(e),
+            }
 
     @mcp.tool(
         annotations={
@@ -203,16 +211,17 @@ def register_tools(mcp, runtime):
             # config.yaml only, it does not connect.
             name = runtime._get_conn_mgr().resolve_target_name(target) if target else None
         except Exception as e:
-            runtime.logger.error("list_cached_images failed: %s", e)
-            return {"error": runtime._safe_error(e, "storage"), "hint": runtime._hint_for(e)}
+            return {
+                "error": runtime._safe_error(e, "list_cached_images"),
+                "hint": runtime._hint_for(e),
+            }
         try:
             return runtime.datastore_browser.list_images(
                 image_type=image_type, datastore=datastore, target=name
             )
         except Exception as e:
-            runtime.logger.error("list_cached_images failed: %s", e)
             return {
-                "error": runtime._safe_error(e, "storage"),
+                "error": runtime._safe_error(e, "list_cached_images"),
                 "hint": "Local image registry may be missing or corrupt — re-run scan_datastore_images to rebuild it (no vCenter connectivity is involved here).",
             }
 
@@ -273,8 +282,7 @@ def register_tools(mcp, runtime):
             )
             return {"action": "enabled", "result": result, "blast_radius": radius}
         except Exception as e:
-            runtime.logger.error("enable_iscsi failed: %s", e)
-            return runtime._error_reply(e, "storage")
+            return runtime._error_reply(e, "enable_iscsi")
 
     @mcp.tool(
         annotations={
@@ -307,8 +315,10 @@ def register_tools(mcp, runtime):
             si = runtime._get_connection(target)
             return runtime._ops_get_iscsi_status(si, host_name)
         except Exception as e:
-            runtime.logger.error("get_iscsi_status failed: %s", e)
-            return {"error": runtime._safe_error(e, "storage"), "hint": runtime._hint_for(e)}
+            return {
+                "error": runtime._safe_error(e, "get_iscsi_status"),
+                "hint": runtime._hint_for(e),
+            }
 
     @mcp.tool(
         annotations={
@@ -379,8 +389,7 @@ def register_tools(mcp, runtime):
             )
             return {"action": "target_added", "result": result, "blast_radius": radius}
         except Exception as e:
-            runtime.logger.error("add_iscsi_target failed: %s", e)
-            return runtime._error_reply(e, "storage")
+            return runtime._error_reply(e, "add_iscsi_target")
 
     return (
         list_all_datastores,

@@ -70,8 +70,7 @@ def register_tools(mcp, runtime):
             )
             return {"action": "target_removed", "result": result, "blast_radius": radius}
         except Exception as e:
-            runtime.logger.error("remove_iscsi_target failed: %s", e)
-            return runtime._error_reply(e, "storage")
+            return runtime._error_reply(e, "remove_iscsi_target")
 
     @mcp.tool(
         annotations={
@@ -122,8 +121,7 @@ def register_tools(mcp, runtime):
             )
             return {"action": "rescanned", "result": result, "blast_radius": radius}
         except Exception as e:
-            runtime.logger.error("rescan_storage failed: %s", e)
-            return runtime._error_reply(e, "storage")
+            return runtime._error_reply(e, "rescan_storage")
 
     @mcp.tool(
         annotations={
@@ -169,8 +167,10 @@ def register_tools(mcp, runtime):
             si = runtime._get_connection(target)
             return runtime._ops_get_vsan_health(si, cluster_name)
         except Exception as e:
-            runtime.logger.error("get_vsan_health failed: %s", e)
-            return {"error": runtime._safe_error(e, "storage"), "hint": runtime._hint_for(e)}
+            return {
+                "error": runtime._safe_error(e, "get_vsan_health"),
+                "hint": runtime._hint_for(e),
+            }
 
     @mcp.tool(
         annotations={
@@ -206,8 +206,10 @@ def register_tools(mcp, runtime):
             si = runtime._get_connection(target)
             return runtime._ops_get_vsan_capacity(si, cluster_name)
         except Exception as e:
-            runtime.logger.error("get_vsan_capacity failed: %s", e)
-            return {"error": runtime._safe_error(e, "storage"), "hint": runtime._hint_for(e)}
+            return {
+                "error": runtime._safe_error(e, "get_vsan_capacity"),
+                "hint": runtime._hint_for(e),
+            }
 
     @mcp.tool(
         annotations={
@@ -247,8 +249,10 @@ def register_tools(mcp, runtime):
             si = runtime._get_connection(target)
             return runtime._ops_get_vsan_efficiency(si, cluster_name)
         except Exception as e:
-            runtime.logger.error("get_vsan_efficiency failed: %s", e)
-            return {"error": runtime._safe_error(e, "storage"), "hint": runtime._hint_for(e)}
+            return {
+                "error": runtime._safe_error(e, "get_vsan_efficiency"),
+                "hint": runtime._hint_for(e),
+            }
 
     @mcp.tool(
         annotations={
@@ -293,8 +297,10 @@ def register_tools(mcp, runtime):
                 si, cluster=cluster, host=host, limit=limit, offset=offset
             )
         except Exception as e:
-            runtime.logger.error("list_fc_adapters failed: %s", e)
-            return {"error": runtime._safe_error(e, "storage"), "hint": runtime._hint_for(e)}
+            return {
+                "error": runtime._safe_error(e, "list_fc_adapters"),
+                "hint": runtime._hint_for(e),
+            }
 
     @mcp.tool(
         annotations={
@@ -371,8 +377,10 @@ def register_tools(mcp, runtime):
                 offset=offset,
             )
         except Exception as e:
-            runtime.logger.error("list_storage_device_paths failed: %s", e)
-            return {"error": runtime._safe_error(e, "storage"), "hint": runtime._hint_for(e)}
+            return {
+                "error": runtime._safe_error(e, "list_storage_device_paths"),
+                "hint": runtime._hint_for(e),
+            }
 
     @mcp.tool(
         annotations={
@@ -416,9 +424,8 @@ def register_tools(mcp, runtime):
                 si, target=name, requirements=runtime.REQUIREMENTS, tool=tool
             )
         except Exception as e:
-            runtime.logger.error("get_access_info failed: %s", e)
             return {
-                "error": runtime._safe_error(e, "storage"),
+                "error": runtime._safe_error(e, "get_access_info"),
                 "hint": runtime._hint_for(e),
             }
 

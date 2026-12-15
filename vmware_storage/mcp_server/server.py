@@ -81,10 +81,10 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("vmware-storage.mcp")
 
 def _safe_error(exc: Exception, tool: str) -> str:
-    """Return an agent-safe error string; log full detail server-side only.
+    """Return an agent-safe error string; log only operation and exception type.
 
     Raw exception text can carry API response bodies, internal paths, or
-    host:port pairs. Full traceback goes to the server log; the agent sees only
+    host:port pairs. Logs omit that text and its traceback; the agent sees only
     a control-char-stripped, length-capped message.
 
     Every exception this skill raises on purpose passes through: the builtin
@@ -113,7 +113,9 @@ def _safe_error(exc: Exception, tool: str) -> str:
     written for a developer reading a traceback, not for an agent choosing what
     to do next, and it is the one that can carry credentials.
     """
-    logger.error("Tool %s failed", tool, exc_info=True)
+    # Raw messages and traceback chains can contain backend credentials. Even
+    # logging inside an active except block must not attach that exception.
+    logger.error("Tool %s failed (%s)", tool, type(exc).__name__)
     # Checked ahead of the allowlist: ssl.SSLCertVerificationError inherits from
     # ValueError as well as OSError, so it matches the ValueError entry — which
     # predates the OSError one — and narrowing the OSError side does not keep it
@@ -341,7 +343,7 @@ def _safe_audit(**kwargs: Any) -> None:
     try:
         _audit.log(**kwargs)
     except Exception as e:
-        logger.warning("Audit logging failed (operation succeeded): %s", e)
+        logger.warning("Audit logging failed (operation succeeded): %s", type(e).__name__)
 
 # ---------------------------------------------------------------------------
 # Connection management (lazy-init singleton)

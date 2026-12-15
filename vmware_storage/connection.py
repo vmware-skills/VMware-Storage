@@ -137,8 +137,8 @@ def _connect_failed(target: TargetConfig, exc: BaseException) -> ConnectError:
 
     Names the target as it is written in config.yaml, its current ``verify_ssl``
     setting, and the file to edit — and interpolates nothing from ``exc``, whose
-    text is the thing being withheld. The original survives as ``__cause__`` for
-    the server-side log.
+    text is the thing being withheld. The original survives as ``__cause__``
+    in memory; handlers must not log its text or traceback chain.
 
     ``CONFIG_FILE`` comes last because the message is capped at 300 characters
     on the way to an agent and its length is set by the operator's home
