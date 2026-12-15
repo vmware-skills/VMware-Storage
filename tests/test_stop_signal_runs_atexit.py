@@ -63,9 +63,16 @@ def _read_reply(proc: subprocess.Popen, timeout: float) -> bytes:
 
 def _stop_real_server(tmp_path, code: str, signals: tuple[str, ...], wait_s: float):
     """Start the server, finish the handshake, send ``signals``; return (rc, log, seconds)."""
+    # A native watchdog can dump all Python threads even when the signal handler
+    # itself is stuck. Keep the existing exit deadline and assertions unchanged.
+    diagnostic_code = (
+        "import faulthandler\n"
+        f"faulthandler.dump_traceback_later({wait_s / 2!r})\n"
+        + code
+    )
     with open(tmp_path / "stderr.log", "wb") as stderr:
         proc = subprocess.Popen(
-            [sys.executable, "-c", code],
+            [sys.executable, "-c", diagnostic_code],
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             stderr=stderr,
@@ -83,7 +90,8 @@ def _stop_real_server(tmp_path, code: str, signals: tuple[str, ...], wait_s: flo
             try:
                 proc.wait(timeout=wait_s)
             except subprocess.TimeoutExpired:
-                pytest.fail(f"server still running {wait_s:.0f}s after the stop signals")
+                log = (tmp_path / "stderr.log").read_text(encoding="utf-8", errors="replace")
+                pytest.fail(f"server still running {wait_s:.0f}s after the stop signals\n{log}")
             seconds = time.monotonic() - started
         finally:
             if proc.poll() is None:
