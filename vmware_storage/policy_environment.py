@@ -27,6 +27,14 @@ def _environment_for(target: str | None) -> str:
     so repeated tool calls pay one ``os.stat`` instead of a full YAML parse.
     """
     try:
+        from vmware_storage.object_store import object_store_targets
+
+        store = object_store_targets().get(target)
+    except Exception:  # Independent config failures preserve legacy target scope.
+        store = None
+    if store is not None:
+        return store.environment
+    try:
         return _cached_config().environment_for(target)
     except Exception:  # noqa: BLE001 — an unreadable config means "undeclared"
         return ""

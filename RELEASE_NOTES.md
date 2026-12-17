@@ -8,6 +8,9 @@ Validation details and remaining device/SDK limits are retained in the following
 
 ## Unreleased
 
+- Native object-store read candidate: explicit HTTPS targets and key references, SigV4 ListBuckets/HeadBucket, opaque pagination and caller-owned scope; CLI/MCP use existing Policy/role/audit paths. Remote verification pending.
+- 原生对象存储只读候选：独立 HTTPS 目标/密钥引用、SigV4 ListBuckets/HeadBucket、opaque 分页与 caller-owned 范围；CLI/MCP 沿用 Policy/角色/审计，待远程验证。
+
 - Prepare the bounded session-cleanup worker before stop signals are installed; a stop while the main thread holds Python's thread registry lock still runs atexit callbacks. Keep the existing 5-second cleanup deadline and add a deterministic lock-held regression.
 - 提前准备会话清理线程，避免停止信号打断线程登记临界区时无法运行退出回调；保持原 5 秒清理期限，并补充确定性回归。
 

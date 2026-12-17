@@ -106,3 +106,10 @@ def test_cli_access_info_prints_the_verdict(monkeypatch: pytest.MonkeyPatch) -> 
     assert result.exit_code == 0, result.output
     out = json.loads(result.output)
     assert out["tool"]["verdict"] == "granted_at_root"
+
+
+@pytest.mark.parametrize("tool", ["list_object_store_buckets", "get_object_store_bucket_access"])
+def test_s3_iam_is_undetermined_by_vsphere(manager, tool):
+    with patch.object(manager, "connect", return_value=_fake_si({"System.View": True})):
+        out = server.get_access_info(tool=tool)
+    assert out["tool"]["verdict"] == "undetermined"

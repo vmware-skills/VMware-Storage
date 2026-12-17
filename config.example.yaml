@@ -19,3 +19,14 @@ targets:
 
 notify:
   webhook_url: ""
+
+# Native S3 read candidate; explicit references, separate from vSphere targets.
+# Restart after editing endpoint/reference names or Policy environment.
+object_store_targets:
+  tenant-store:
+    host: storage-instance.example.com
+    port: 443
+    verify_ssl: true
+    environment: production
+    access_key_env: TENANT_STORE_ACCESS_KEY
+    secret_key_env: TENANT_STORE_SECRET_KEY

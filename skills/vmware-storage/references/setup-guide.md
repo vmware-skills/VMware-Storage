@@ -421,3 +421,5 @@ vmware-storage iscsi status lab-esxi --target lab-esxi
 | `~/.vmware/audit.db` | Operation audit trail (SQLite WAL, via vmware-policy) |
 | `~/.vmware-storage/image_registry.json` | Cached image scan results |
 | `~/.vmware-storage/scan.log` | Scanner log output |
+
+[Native S3 candidate / 原生 S3 候选：独立目标、IAM 与分页契约](native-object-store.md).
