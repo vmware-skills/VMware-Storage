@@ -405,7 +405,8 @@ def register_tools(mcp, runtime):
         Gotchas: privileges are checked on the root folder only. A verdict of
         not_granted_at_root is NOT "no access" — the privilege may be granted on
         a specific cluster, host or datastore, where the tool then works.
-        undetermined means vCenter did not answer; never read it as granted.
+        undetermined means vCenter did not answer or the tool uses separate S3 IAM;
+        never read it as granted. Native S3 tools need their own IAM verification.
 
         Args:
             tool: One tool name on this server, e.g. "add_iscsi_target". Omit to summarize every tool.

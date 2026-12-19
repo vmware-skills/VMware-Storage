@@ -51,6 +51,8 @@ def test_tool_handlers_log_once_without_raw_error(tool, target, monkeypatch, cap
         raise RuntimeError(MARKER)
 
     monkeypatch.setattr("vmware_policy.guard.get_engine", lambda: Recorder())
+    from vmware_storage import object_store
+    monkeypatch.setattr(object_store, "_request", fail)
     monkeypatch.setattr(server, "_get_connection", fail)
     monkeypatch.setattr(server, "_get_conn_mgr", fail)
     monkeypatch.setattr(server.datastore_browser, "list_images", fail)

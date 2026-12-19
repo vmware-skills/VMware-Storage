@@ -22,7 +22,10 @@ from __future__ import annotations
 _READ = ["System.View", "System.Read"]
 _HOST_STORAGE_CHANGE = ["System.View", "System.Read", "Host.Config.Storage"]
 
-REQUIREMENTS: dict[str, list[str]] = {
+REQUIREMENTS: dict[str, list[str] | None] = {
+    # Native S3 IAM permissions cannot be measured by the vSphere checker.
+    "list_object_store_buckets": None,
+    "get_object_store_bucket_access": None,
     "list_all_datastores": _READ,
     "get_datastore_vm_usage": _READ,
     # HostDatastoreBrowser.SearchDatastoreSubFolders_Task has no privId in

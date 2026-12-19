@@ -79,3 +79,5 @@ Part of [VMware Skills](https://github.com/vmware-skills/marketplace): 15 skills
 [Issues and feedback](https://github.com/vmware-skills/VMware-Storage/issues) · [MIT](https://github.com/vmware-skills/VMware-Storage/blob/main/LICENSE)
 
 Testing: [local tests and validation boundaries](TESTING.md).
+
+Native S3 candidate: explicit targets, caller-owned bucket pages and HEAD access. Remote confirmation pending. [Guide](skills/vmware-storage/references/native-object-store.md).

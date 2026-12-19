@@ -19,7 +19,7 @@ Community-maintained open-source project; not an official VMware or Broadcom pro
 
 Runs locally over stdio by default; configure required targets and credentials on your own machine.
 
-VMware vSphere storage management: datastores, iSCSI, vSAN, and read-only Fibre Channel / multipath diagnostics — 16 MCP tools, domain-focused and lightweight.
+VMware vSphere storage management: datastores, iSCSI, vSAN, and read-only Fibre Channel / multipath diagnostics — 18 MCP tools, domain-focused and lightweight.
 
 > Split from vmware-aiops for lighter context and local model compatibility.
 
@@ -278,7 +278,7 @@ vmware-storage doctor
 
 | Feature | Description |
 |---------|-------------|
-| Read-heavy | 12/16 tools are read-only |
+| Read-heavy | 14/18 tools are read-only |
 | Preview by default (MCP) | The 4 write tools take `confirm` (default `false`): a call without it changes nothing and returns `blast_radius` (host, adapters, and for target removal the paths, devices and datastores behind the target). `confirm=true` is refused when a datastore would lose every path or part of the blast radius could not be read. the old `dry_run` alias was removed in 2.4.3 and is refused as an unknown argument |
 | Input validation | IP addresses and ports validated before iSCSI operations |
 | Audit logging | All operations logged to `~/.vmware-storage/audit.log` |
@@ -408,7 +408,7 @@ against both the old and the new name, so one file serves both.
 
 `vmware-aiops` has 61 MCP tools — too heavy for local LLMs (7B-14B). By splitting storage into its own skill:
 
-- **16 tools** — fits comfortably in small model context windows
+- **18 tools** — fits comfortably in small model context windows
 - **Domain-focused** — storage admins get only what they need
 - **Least privilege** — can run under a vCenter service account with storage read-only permissions
 - **Composable** — use alongside vmware-monitor or vmware-aiops as needed
@@ -440,3 +440,5 @@ against both the old and the new name, so one file serves both.
 MCP safety annotations are client hints, not enforced prompts or proof of
 independent human approval. Use the tool's actual preview/confirm contract and
 existing Policy/RBAC controls. Read-only inventory may still be sensitive.
+
+[Native S3 candidate / 原生 S3 候选：独立目标、IAM 与分页契约](native-object-store.md).

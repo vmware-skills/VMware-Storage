@@ -35,6 +35,14 @@ def _connection_config():
 
 def _target_name(target: str | None) -> str:
     """The target the connection layer would use for ``target`` (or the default)."""
+    try:
+        from vmware_storage.object_store import object_store_targets
+
+        stores = object_store_targets()
+    except Exception:  # Invalid new config must not disable legacy roles.
+        stores = {}
+    if target and target in stores:
+        return target
     config = _connection_config()
     return (config.get_target(target) if target else config.default_target).name
 

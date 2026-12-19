@@ -79,3 +79,5 @@ Agent 宿主安装见本模块的[配置指南](https://github.com/vmware-skills
 [问题与反馈](https://github.com/vmware-skills/VMware-Storage/issues) · [MIT](https://github.com/vmware-skills/VMware-Storage/blob/main/LICENSE)
 
 测试：[本地测试与验收边界](TESTING-CN.md)。
+
+原生 S3 候选：独立目标、调用者拥有桶的分页与 HEAD 访问检查，远程验收待完成。 [Guide](skills/vmware-storage/references/native-object-store-CN.md).

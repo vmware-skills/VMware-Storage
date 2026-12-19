@@ -232,12 +232,12 @@ def _list_tools():
     return asyncio.run(mcp.list_tools())
 
 
-def test_mcp_exposes_16_tools_12_read_4_write():
+def test_mcp_exposes_18_tools_14_read_4_write():
     tools = _list_tools()
-    assert len(tools) == 16, f"Expected 16 MCP tools, got {len(tools)}: {[t.name for t in tools]}"
+    assert len(tools) == 18, f"Expected 18 MCP tools, got {len(tools)}: {[t.name for t in tools]}"
     read = [t.name for t in tools if t.annotations and t.annotations.readOnlyHint]
     write = [t.name for t in tools if not (t.annotations and t.annotations.readOnlyHint)]
-    assert len(read) == 12, f"Expected 12 read tools, got {len(read)}: {read}"
+    assert len(read) == 14, f"Expected 14 read tools, got {len(read)}: {read}"
     assert len(write) == 4, f"Expected 4 write tools, got {len(write)}: {write}"
     assert sorted(write) == sorted(_WRITE_TOOLS)
 

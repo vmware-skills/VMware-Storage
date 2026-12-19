@@ -671,3 +671,42 @@ def mcp_cmd(
         expose=expose, allow_write=allow_write, transport=transport, host=host, port=port,
         cert=cert, key=key, public_name=public_name, token_file=token_file,
     )
+
+
+object_store_app = typer.Typer(help="Read native S3 buckets on an explicit object-store target.")
+app.add_typer(object_store_app, name="object-store")
+
+
+@object_store_app.command("list-buckets")
+@audited(tool="list_object_store_buckets")
+def object_store_list(
+    target: str = typer.Option(..., "--target"),
+    limit: int = 50,
+    continuation_token: Optional[str] = None,
+    prefix: Optional[str] = None,
+) -> None:
+    """List caller-owned buckets and an opaque next token."""
+    from vmware_storage.object_store import list_buckets
+
+    try:
+        typer.echo(
+            json.dumps(list_buckets(target, limit, continuation_token, prefix), ensure_ascii=False)
+        )
+    except (ValueError, OSError) as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(1) from None
+
+
+@object_store_app.command("bucket-access")
+@audited(tool="get_object_store_bucket_access")
+def object_store_access(
+    bucket: str, target: str = typer.Option(..., "--target"), expected_owner: Optional[str] = None
+) -> None:
+    """Check HEAD access using the current explicit credentials."""
+    from vmware_storage.object_store import bucket_access
+
+    try:
+        typer.echo(json.dumps(bucket_access(target, bucket, expected_owner), ensure_ascii=False))
+    except (ValueError, OSError) as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(1) from None

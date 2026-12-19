@@ -48,6 +48,7 @@ from vmware_storage.connection import (
     ConnectionManager,
     NoVsphereRoleError,
 )
+from vmware_storage.mcp_server._tools_object_store import register_tools as _register_object_store
 from vmware_storage.notify.audit import AuditLogger
 from vmware_storage.ops import datastore_browser, datastore_usage  # noqa: F401 — compatibility/runtime export
 from vmware_storage.ops import iscsi_config as _iscsi_config  # noqa: F401 — compatibility/runtime export
@@ -321,7 +322,17 @@ def _target_instructions() -> str:
         # produces a confident answer about a system nobody chose. Only the
         # exception's type name is interpolated — its text quotes the config path.
         detail = f"could not be read ({type(exc).__name__}) — run `vmware-storage doctor`"
-    return f"{_BASE_INSTRUCTIONS} Configured targets: {detail}.{_TARGET_RULE}"
+    from vmware_storage.object_store import object_store_targets
+
+    try:
+        aliases = ", ".join(object_store_targets()) or "none"
+    except Exception:
+        aliases = "configuration unreadable"
+    object_info = (
+        f" Object-store aliases (separate service): {aliases}. Use explicit target "
+        "for the object-store bucket tools; restart after target edits."
+    )
+    return object_info + f"{_BASE_INSTRUCTIONS} Configured targets: {detail}.{_TARGET_RULE}"
 
 
 mcp = FastMCP("vmware-storage", instructions=_target_instructions())
@@ -584,4 +595,8 @@ def main(
 # object. Without it every parameter reaches the model as a bare name and a
 # type, which is how a wrong guess becomes an unfiltered result or a silent
 # zero-row answer instead of an error (real-hardware round, 2026-08-30).
+list_object_store_buckets, get_object_store_bucket_access = _register_object_store(
+    mcp, _sys.modules[__name__]
+)
+
 _DESCRIBED_PARAMS = describe_tool_parameters(mcp._tool_manager._tools)
